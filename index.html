@@ -251,13 +251,15 @@ dialog[open]{animation:up .32s cubic-bezier(.2,1.1,.3,1)}@keyframes up{from{tran
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* first run */
-.start .hero{padding-bottom:112px}.start .wm{height:auto;width:min(330px,88%);margin:44px auto 20px;transform-origin:50% 50%}.start .hero{padding-top:calc(env(safe-area-inset-top) + 22px)}.start .hero p{text-align:center;font-weight:500;font-size:18px;max-width:17em;margin:0 auto}
+.start .hero{padding-bottom:112px}.start .wm{height:auto;width:min(330px,88%);margin:44px auto 20px;transform-origin:50% 50%}.start .hero{padding-top:calc(env(safe-area-inset-top) + 22px)}.start .hero p{text-align:center;font-weight:500;font-size:18px;margin:0 auto}
 .start .form{max-width:420px;display:grid;gap:16px;padding-top:24px}.start label{font-weight:700;display:block;margin-bottom:7px}
 .start{margin-bottom:-60px}
 .start .sun{top:auto;bottom:54px;right:-70px}
 input[type=file]{padding:8px 10px;line-height:34px}
 input::file-selector-button{font:700 15px var(--body);height:34px;padding:0 14px;margin-right:12px;border:0;border-radius:8px;background:var(--line);color:var(--ink)}
 @media(min-width:640px){.moon{right:14%;top:calc(env(safe-area-inset-top) + 90px);width:90px}}
+/* first screen: sunny yellow from the logo's swoosh, in light and dark */
+.start .btn.wide{background:#ffd23f;color:#0b2f4a}.start .btn.text{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 
 </style>
 </head>
@@ -757,7 +759,7 @@ const render=(top)=>{clearInterval(factT);clearInterval(flapT);capital();
   $('#tabs').innerHTML='<div>'+TABS.map(([k,n,d])=>k==='add'?`<button class="add" data-a="add" aria-label="Add a trip"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>`:`<button data-a="tab" data-v="${k}"${k===tab?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join('')+'</div>';
   app.innerHTML=screens[tab]();if(tab==='map'){map.sel='';map.prog=null;map.mount();if(!played||top){map.play();played=true}factT=setInterval(nextFact,4600)}if(top||!played)runFlaps();settle();if(tab==='stats'){const c=$('#cols');if(c)c.scrollLeft=1e5}if(top)scrollTo(0,0)};
 const homeOpts=sel=>`<option value="">Choose a place</option>`+ORDER.map(p=>`<option value="${p.k}"${p.k===sel?' selected':''}>${esc(p.n)}</option>`).join('');
-const start=()=>`<div class="start"><div class="hero">${sky()}<div class="tb solo"><button data-a="mode" class="md" aria-label="${dark()?'Switch to light mode':'Switch to dark mode'}">${dark()?SUN:MOONI}</button></div><div class="wrap">${wordmark('hop')}<p>Everywhere you've been, and where you're off to next.</p></div></div><div class="wrap form"><div><label for="s-name">Your name</label><input id="s-name" autocomplete="given-name" maxlength="40" placeholder="Optional"></div><div><label for="s-home">Home</label><select id="s-home">${homeOpts('')}</select></div><p class="err" id="s-err"></p><button class="btn wide" data-a="begin">Let's go</button><button class="btn text" data-a="demo">Look around with sample trips</button></div></div>`;
+const start=()=>`<div class="start"><div class="hero">${sky()}<div class="tb solo"><button data-a="mode" class="md" aria-label="${dark()?'Switch to light mode':'Switch to dark mode'}">${dark()?SUN:MOONI}</button></div><div class="wrap">${wordmark('hop')}<p>Everywhere you've been<br>and where you're off to next</p></div></div><div class="wrap form"><div><label for="s-name">Your name</label><input id="s-name" autocomplete="given-name" maxlength="40" placeholder="Optional"></div><div><label for="s-home">Home</label><select id="s-home">${homeOpts('')}</select></div><p class="err" id="s-err"></p><button class="btn wide" data-a="begin">Let's go</button><button class="btn text" data-a="demo">Look around with sample trips</button></div></div>`;
 
 /* ---------- sheets ---------- */
 const open=(t,body,foot='')=>{sheet.innerHTML=`<div class="sh"><h2 id="sheet-title">${t}</h2><button class="x" data-a="close" aria-label="Close">${I.x}</button></div><div class="sb">${body}</div>${foot?`<div class="sf">${foot}</div>`:''}`;if(!sheet.open)sheet.showModal();sheet.scrollTop=0;document.body.classList.add('shut')};

@@ -15,7 +15,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const saved = await cache.match(key);
-    const fresh = fetch(e.request).then(r => {
+    // 'no-cache' asks the server whether there's a newer version, instead of trusting the browser's own copy
+    const fresh = fetch(url.href, { cache: 'no-cache' }).then(r => {
       if (r.ok) cache.put(key, r.clone());
       return r;
     });
